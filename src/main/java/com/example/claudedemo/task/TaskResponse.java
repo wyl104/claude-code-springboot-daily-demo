@@ -28,7 +28,7 @@ public class TaskResponse {
             task.getTitle(),
             task.getDescription(),
             task.isCompleted(),
-            task.isCompleted() ? "已完成" : "待处理",
+            TaskStatusLabels.labelFor(task.isCompleted()),
             task.getCreatedAt(),
             task.getPriority()
         );
