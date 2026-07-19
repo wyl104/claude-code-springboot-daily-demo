@@ -39,6 +39,7 @@ class TaskServiceTest {
         assertThat(response.getTitle()).isEqualTo("Try Claude Code");
         assertThat(response.getDescription()).isEqualTo("Daily workflow");
         assertThat(response.isCompleted()).isFalse();
+        assertThat(response.getStatusLabel()).isEqualTo("待处理");
         assertThat(response.getCreatedAt()).isEqualTo(NOW);
     }
 
@@ -64,6 +65,7 @@ class TaskServiceTest {
         TaskResponse response = service.complete(7L);
 
         assertThat(response.isCompleted()).isTrue();
+        assertThat(response.getStatusLabel()).isEqualTo("已完成");
         assertThat(response.getTitle()).isEqualTo("Review");
         ArgumentCaptor<Task> captor = ArgumentCaptor.forClass(Task.class);
         verify(taskRepository).save(captor.capture());

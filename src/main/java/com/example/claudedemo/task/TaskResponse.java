@@ -8,14 +8,16 @@ public class TaskResponse {
     private final String title;
     private final String description;
     private final boolean completed;
+    private final String statusLabel;
     private final Instant createdAt;
     private final Priority priority;
 
-    private TaskResponse(Long id, String title, String description, boolean completed, Instant createdAt, Priority priority) {
+    private TaskResponse(Long id, String title, String description, boolean completed, String statusLabel, Instant createdAt, Priority priority) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.completed = completed;
+        this.statusLabel = statusLabel;
         this.createdAt = createdAt;
         this.priority = priority;
     }
@@ -26,6 +28,7 @@ public class TaskResponse {
             task.getTitle(),
             task.getDescription(),
             task.isCompleted(),
+            task.isCompleted() ? "已完成" : "待处理",
             task.getCreatedAt(),
             task.getPriority()
         );
@@ -45,6 +48,10 @@ public class TaskResponse {
 
     public boolean isCompleted() {
         return completed;
+    }
+
+    public String getStatusLabel() {
+        return statusLabel;
     }
 
     public Instant getCreatedAt() {
