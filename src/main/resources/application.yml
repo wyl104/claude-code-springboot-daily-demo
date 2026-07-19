@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: claude-code-springboot-daily-demo
+
+server:
+  port: 8080
