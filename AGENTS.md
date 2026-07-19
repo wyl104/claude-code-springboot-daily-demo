@@ -80,6 +80,14 @@ mvn verify
 ## Git 工作流
 
 - 提交信息使用 conventional commits 风格。
+- 提交描述使用中文，格式为 `<type>(<scope>): <中文描述>`。
+- 常用类型：
+  - `feat`：新增功能。
+  - `fix`：修复缺陷或错误行为。
+  - `refactor`：不改变行为的代码重构。
+  - `docs`：文档变更。
+  - `test`：测试变更。
+  - `chore`：维护性改动。
 - 提交前必须有真实验证输出。
 - 不要使用破坏性 git 命令（如 `git reset --hard`、`git push --force`）除非用户明确要求。
 
